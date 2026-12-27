@@ -116,7 +116,7 @@ test('Arabic questions, headings and paragraphs align right, while Latin text st
   await page.addStyleTag({ content: 'li { text-align: left; }' });
   await ask(page, 'ما هي الخطوات اللازمة لإعداد هذه الوصفة في المنزل؟\nشكرا');
 
-  const blocks = page.locator('.aic-question, .aic-answer p, .aic-answer li');
+  const blocks = page.locator('.aic-question, .aic-answer p, .aic-answer-heading, .aic-answer li');
   await expect(blocks.last()).toHaveText('En français.');
   // Measure the last line's words, not the direction inherited from the module: unicode-bidi can draw them the
   // other way. The question's box fits its longest line, so only its short last line shows a side.
