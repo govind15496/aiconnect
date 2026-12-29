@@ -38,13 +38,27 @@
   white-space: pre-wrap;
 }
 
-/* A heading is an h3 to h6, drawn at the size of the answer's text as it was when it was a paragraph. */
+/* A heading is an h3 to h6 under the module's h2 title, drawn in the font and at the size of the answer's text. In
+   the React modules the answer is part of the page, where a site's own rules for h1 to h6 reach it, so the heading
+   resets what those rules can set, as a quotation does. */
 .aic-answer .aic-answer-heading {
   margin-block-start: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
   color: var(--aic-ink);
-  font-size: inherit;
+  font: inherit;
   font-weight: 800;
-  line-height: inherit;
+  letter-spacing: normal;
+  text-align: inherit;
+  text-decoration: none;
+  text-transform: none;
+}
+
+.aic-answer .aic-answer-heading::before,
+.aic-answer .aic-answer-heading::after {
+  content: none;
 }
 
 .aic-answer :is(strong, b) {
